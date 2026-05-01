@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maafin Aku</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199);
+      overflow:hidden;
+    }
+
+    .card{
+      width:90%;
+      max-width:420px;
+      background:rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding:30px;
+      border-radius:25px;
+      text-align:center;
+      color:white;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      position:relative;
+    }
+
+    h1{
+      margin-bottom:15px;
+      font-size:35px;
+    }
+
+    p{
+      line-height:1.7;
+      margin-bottom:25px;
+      font-size:16px;
+    }
+
+    .btn{
+      padding:12px 25px;
+      border:none;
+      border-radius:30px;
+      cursor:pointer;
+      font-size:16px;
+      font-weight:bold;
+      transition:0.3s;
+      margin:10px;
+    }
+
+    .iya{
+      background:white;
+      color:#ff4f81;
+    }
+
+    .engga{
+      background:#ff4f81;
+      color:white;
+      position:absolute;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+    }
+
+    #hasil{
+      margin-top:25px;
+      font-size:20px;
+      display:none;
+      animation:fade 1s ease;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+      }
+      to{
+        opacity:1;
+      }
+    }
+
+    .love{
+      position:absolute;
+      top:-20px;
+      color:white;
+      font-size:20px;
+      animation:jatuh linear infinite;
+    }
+
+    @keyframes jatuh{
+      to{
+        transform:translateY(110vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Maafin Aku...</h1>
+
+    <p>
+      Aku minta maaf kalau selama ini banyak salah,
+      bikin kecewa, atau bikin kamu sakit hati.
+      Aku cuma pengen semuanya bisa baik lagi.
+    </p>
+
+    <button class="btn iya" onclick="iyaKlik()">
+      Iya
+    </button>
+
+    <button class="btn engga" id="engga">
+      Engga
+    </button>
+
+    <div id="hasil">
+      🤍 Makasih udah mau maafin 🤍
+    </div>
+  </div>
+
+  <script>
+
+    function iyaKlik(){
+      document.getElementById("hasil").style.display = "block";
+    }
+
+    const engga = document.getElementById("engga");
+
+    engga.addEventListener("mouseover", () => {
+      const x = Math.random() * 300;
+      const y = Math.random() * 250;
+
+      engga.style.left = x + "px";
+      engga.style.top = y + "px";
+    });
+
+    function buatLove(){
+      const love = document.createElement("div");
+      love.classList.add("love");
+      love.innerHTML = "❤";
+
+      love.style.left = Math.random() * window.innerWidth + "px";
+      love.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+      document.body.appendChild(love);
+
+      setTimeout(() => {
+        love.remove();
+      }, 8000);
+    }
+
+    setInterval(buatLove, 300);
+
+  </script>
+
+</body>
+</html>
